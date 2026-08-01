@@ -1,0 +1,110 @@
+{
+  "theme_strategy": "dark-only",
+  "theme_details": {
+    "mode": "dark",
+    "rationale": "The user requested a Swiss dark high-contrast aesthetic (Archetype 4), representing a technical command center for 24/7 live streaming."
+  },
+  "typography": {
+    "headings": {
+      "fontFamily": "'Cabinet Grotesk', 'Helvetica Neue', sans-serif",
+      "weights": ["light", "bold", "black"],
+      "rules": "Never use Inter for headings. Keep strict left alignment. Use tight tracking (`tracking-tight`) for sizes > 32px. Keep it highly structural."
+    },
+    "body": {
+      "fontFamily": "'Helvetica Neue', 'Manrope', sans-serif",
+      "weights": ["normal", "medium"],
+      "rules": "Ensure strong contrast ratio. Avoid pure white for large text, use #F3F4F6 (off-white) instead."
+    },
+    "monospace": {
+      "fontFamily": "'JetBrains Mono', 'IBM Plex Mono', monospace",
+      "rules": "Crucial for this dashboard. Use for all data displays, task IDs, charity ledger numbers, and agent stats."
+    }
+  },
+  "colors": {
+    "background": {
+      "base": "#0A0A0A",
+      "panel": "#111111",
+      "elevated": "#1A1A1A"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#A1A1AA",
+      "muted": "#52525B"
+    },
+    "accents": {
+      "primary": "#00F0FF",
+      "primaryHover": "#00C8D6"
+    },
+    "status": {
+      "active": "#00FF66",
+      "pending": "#FFB800",
+      "blocked": "#FF003C",
+      "done": "#F3F4F6"
+    },
+    "borders": {
+      "default": "#27272A",
+      "focus": "#00F0FF"
+    },
+    "rules": "Strict adherence to the Swiss High-Contrast Archetype (Archetype 4). Color is functional, not decorative. 95% of the UI must be monochrome, utilizing the #00F0FF cyan only for key actions and focus states."
+  },
+  "surfaces_and_borders": {
+    "borderRadius": "0px (rounded-none). The user explicitly requested crisp borders and no rounded corners.",
+    "shadows": "None. Rely on 1px solid borders for visual hierarchy instead of shadows, which fail in pure dark modes.",
+    "effects": "Technical Grid Borders. Use `border-collapse` or shared borders between grid items to expose the 'skeleton' of the interface. Glassmorphism is NOT appropriate here; use solid panels."
+  },
+  "grids_and_layouts": {
+    "global": "High-density grid mode with generous whitespace. Margins should be large (`p-8`, `p-12`) around major sections, but tight (`gap-4`) within data-heavy widgets.",
+    "kanban": "Hermes Kanban should feature strict vertical columns separated by 1px borders spanning the full height.",
+    "agent_library": "Bento or modular dense grid for 144+ agents. `grid-cols-1 md:grid-cols-3 lg:grid-cols-4`."
+  },
+  "visual_enhancers": {
+    "textures": "Include a subtle diagonal scanline or static noise pattern exclusively for the 'Redacted Mode' overlay to indicate the stream-safe status.",
+    "empty_states": "Use ASCII art or wireframe/monochrome SVG icons for empty states, fitting the cybernetic/mission-control vibe."
+  },
+  "components": {
+    "buttons": "Sharp-edged, pill-shape is FORBIDDEN here (user wants no soft corners). Use strict rectangles. Primary: solid cyan, black text. Secondary: transparent with 1px border. Always have a visible hover state.",
+    "cards": "Zero radius, 1px border (`border-zinc-800`), dark background (`bg-[#111]`).",
+    "inputs": "Zero radius, flat background (`bg-transparent` or `bg-[#0A0A0A]`), 1px border. Intense cyan focus ring (`focus:ring-0 focus:border-cyan-400`).",
+    "badges": "Zero radius, monospace text, 1px solid border matching the status color, minimal background tint."
+  },
+  "motion_and_interactions": {
+    "rules": "Minimalist and precise. Fast transitions (100ms-150ms). Use `transition-colors` and `transition-transform` instead of `all`.",
+    "hover_states": "Interactive elements should invert colors or gain a stark border highlight. e.g., hover on a card turns the border from gray to #00F0FF."
+  },
+  "accessibility": {
+    "contrast": "Maintain strictly > 4.5:1 for standard text. Test cyan (#00F0FF) against black; it meets high contrast.",
+    "focus": "All interactive elements must display a sharp 2px cyan outline on focus.",
+    "testing": "All key functional components MUST have a `data-testid` attribute (e.g., `data-testid=\"agent-deploy-btn\"`)."
+  },
+  "media_and_assets": {
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1696838163915-3649669f300f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTB8MHwxfHNlYXJjaHw0fHxtaXNzaW9uJTIwY29udHJvbCUyMGRhcmslMjBhYnN0cmFjdHxlbnwwfHx8fDE3ODU1OTcxMjN8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Black and white abstract lines/ribbons",
+        "category": "Hero/Background texture for the Age Verification Gate or 'Redacted Mode' holding screen"
+      }
+    ],
+    "icons": "Use `lucide-react` with a `strokeWidth={1.5}`. Keep them sharp and structural. No filled, friendly emojis."
+  },
+  "specific_feature_guidelines": {
+    "agent_library": "Filterable list. Cards show Monospace Agent ID, Name, Description. 'Deploy' button stays hidden until hover.",
+    "swarm_engine": "Task runner form needs a brutalist toggle switch for 'Speed' (Haiku) vs 'Reasoning' (Sonnet). Show real-time streaming console logs in a monospace black box.",
+    "hermes_kanban": "Use `@hello-pangea/dnd` for drag-and-drop functionality. Viewer-ready mode means large typography that is legible on a 1080p stream.",
+    "charity_ledger": "Use `recharts` for the line/area chart showing running totals. It must use the cyan accent color on a completely transparent background.",
+    "age_gate_tos": "A massive, unskippable full-screen modal overlaid on a heavily blurred background. Stark typography. Strict Date of Birth input."
+  },
+  "third_party_libraries": {
+    "charts": "recharts (for Charity Ledger)",
+    "drag_and_drop": "@hello-pangea/dnd (for Hermes Kanban)",
+    "notifications": "sonner (Use sharp-edged styling overrides)",
+    "icons": "lucide-react"
+  },
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Do not apply global transitions like `transition: all`. Target specific properties.",
+    "Do not center-align body copy. Strict left alignment for all text unless in a specific isolated label.",
+    "Override all Shadcn default `rounded-md` or `rounded-lg` classes to `rounded-none`.",
+    "Ensure the application container `body` is explicitly set to `#0A0A0A` background and `#FFFFFF` foreground in `index.css`.",
+    "Prioritize Shadcn components but strip away the default Vercel-look (remove subtle shadows, make corners sharp, replace muted grays with high-contrast lines).",
+    "Missing data or empty states must use a raw, unstyled aesthetic, not placeholder images."
+  ]
+}
